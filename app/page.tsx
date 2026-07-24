@@ -1,65 +1,154 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+  },
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-background text-foreground">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="mx-auto max-w-4xl px-6 py-14 sm:px-10 sm:py-24"
+      >
+        <motion.p variants={item} className="text-xs uppercase tracking-[0.25em] text-muted">
+          Built with Gemma — GDG on Campus, LASU
+        </motion.p>
+
+        <motion.h1
+          variants={item}
+          className="font-display relative mt-8 inline-block text-6xl sm:text-8xl leading-[0.95] tracking-tight"
+        >
+          Haven
+          <svg
+            viewBox="0 0 220 16"
+            className="absolute -bottom-3 left-0 w-full overflow-visible"
+            preserveAspectRatio="none"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <motion.path
+              d="M2 10 L60 10 L72 2 L84 14 L96 4 L108 10 L218 10"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.9, delay: 0.6, ease: "easeInOut" }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <motion.circle
+              r="4"
+              fill="var(--accent)"
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: [0, 1, 1, 1, 1, 1, 0],
+                cx: [2, 60, 72, 84, 96, 108, 218],
+                cy: [10, 10, 2, 14, 4, 10, 10],
+              }}
+              transition={{
+                duration: 1.8,
+                delay: 1.6,
+                repeat: Infinity,
+                repeatDelay: 0.9,
+                ease: "linear",
+              }}
+            />
+          </svg>
+        </motion.h1>
+
+        <motion.p
+          variants={item}
+          className="font-display mt-10 max-w-2xl text-2xl sm:text-3xl leading-snug text-foreground/90"
+        >
+          A quiet companion for the moments that matter.
+        </motion.p>
+        <motion.p variants={item} className="mt-5 max-w-xl text-lg text-muted">
+          Haven helps you eat a little better every day, and know exactly what to
+          do in the seconds that matter most. Runs on Gemma, on your device, with
+          zero signal.
+        </motion.p>
+
+        <motion.div variants={item} className="mt-16 border-t border-line">
+          <FeatureRow
+            href="/first-aid"
+            eyebrow="Right now"
+            eyebrowClass="text-urgent"
+            title="First Aid"
+            description="Describe the emergency. Get life-saving steps immediately — offline."
+            hoverBg="hover:bg-urgent-soft"
+            arrowHoverClass="group-hover:text-urgent"
+          />
+          <FeatureRow
+            href="/food-snap"
+            eyebrow="Every day"
+            eyebrowClass="text-accent"
+            title="Food Snap"
+            description="Photograph your meal. Get an honest read and one swap you can actually afford."
+            hoverBg="hover:bg-accent-soft"
+            arrowHoverClass="group-hover:text-accent"
+          />
+        </motion.div>
+
+        <motion.p variants={item} className="mt-16 max-w-xl text-sm text-muted">
+          Haven never diagnoses and never replaces a doctor. It&rsquo;s the reason
+          you go see one before it&rsquo;s too late.
+        </motion.p>
+      </motion.div>
+    </main>
+  );
+}
+
+type FeatureRowProps = {
+  href: string;
+  eyebrow: string;
+  eyebrowClass: string;
+  title: string;
+  description: string;
+  hoverBg: string;
+  arrowHoverClass: string;
+};
+
+function FeatureRow({
+  href,
+  eyebrow,
+  eyebrowClass,
+  title,
+  description,
+  hoverBg,
+  arrowHoverClass,
+}: FeatureRowProps) {
+  return (
+    <Link
+      href={href}
+      className={`group flex items-baseline justify-between border-b border-line py-8 transition-colors ${hoverBg}`}
+    >
+      <span>
+        <span className={`text-xs uppercase tracking-[0.2em] ${eyebrowClass}`}>{eyebrow}</span>
+        <span className="font-display block text-4xl sm:text-5xl mt-2">{title}</span>
+        <span className="mt-2 block max-w-md text-muted">{description}</span>
+      </span>
+      <motion.span
+        whileHover={{ x: 8 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className={`font-display text-3xl text-muted ${arrowHoverClass}`}
+      >
+        →
+      </motion.span>
+    </Link>
   );
 }
