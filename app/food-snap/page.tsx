@@ -5,6 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { FoodSnapResult } from "@/lib/schemas";
 import { fireStreakBurst } from "@/lib/burst";
+import { Logo } from "@/components/Logo";
+import { ForkKnifeIcon } from "@/components/Icons";
 
 const STREAK_KEY = "haven_food_streak";
 const UNRECOGNIZED_LABEL = "Not sure what this is";
@@ -82,9 +84,16 @@ export default function FoodSnapPage() {
     <main className="min-h-screen bg-background text-foreground px-6 py-10 sm:px-10 sm:py-16">
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-sm text-muted hover:text-accent transition-colors">
-            ← Haven
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              aria-label="Back to Haven"
+              className="text-lg text-muted hover:text-accent transition-colors"
+            >
+              ←
+            </Link>
+            <Logo />
+          </div>
           <StreakBadge ref={streakRef} streak={streak} progress={ringProgress} />
         </div>
 
@@ -185,9 +194,9 @@ export default function FoodSnapPage() {
 
                 {isFoodRecognized(result) && (
                   <div className="mt-5 flex items-start gap-3 border-l-2 border-accent bg-accent-soft/60 px-4 py-4">
-                    <span className="font-display text-xl text-accent">↝</span>
+                    <ForkKnifeIcon className="h-5 w-5 mt-0.5 text-accent shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-accent">Try this instead</p>
+                      <p className="text-sm font-medium text-accent">Build a better plate</p>
                       <p className="mt-1">{result.swap_suggestion}</p>
                       <p className="mt-1 text-sm text-muted">{result.swap_cost_delta}</p>
                     </div>

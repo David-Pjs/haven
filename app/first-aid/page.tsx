@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { FirstAidApiResponse } from "@/lib/schemas";
+import { Logo } from "@/components/Logo";
 
 const stepsContainer = {
   hidden: {},
@@ -55,9 +56,16 @@ export default function FirstAidPage() {
   return (
     <main className="min-h-screen bg-background text-foreground px-6 py-10 sm:px-10 sm:py-16">
       <div className="mx-auto max-w-2xl">
-        <Link href="/" className="text-sm text-muted hover:text-accent transition-colors">
-          ← Haven
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            aria-label="Back to Haven"
+            className="text-lg text-muted hover:text-accent transition-colors"
+          >
+            ←
+          </Link>
+          <Logo />
+        </div>
 
         <motion.h1
           initial={{ opacity: 0, y: 12 }}

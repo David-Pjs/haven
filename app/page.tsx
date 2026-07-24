@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Logo } from "@/components/Logo";
+import { FirstAidIcon, PlateIcon } from "@/components/Icons";
+import type { ReactNode } from "react";
 
 const container = {
   hidden: {},
@@ -26,9 +29,12 @@ export default function HomePage() {
         animate="show"
         className="mx-auto max-w-4xl px-6 py-14 sm:px-10 sm:py-24"
       >
-        <motion.p variants={item} className="text-xs uppercase tracking-[0.25em] text-muted">
-          Built with Gemma — GDG on Campus, LASU
-        </motion.p>
+        <motion.div variants={item} className="flex items-center justify-between">
+          <Logo size="sm" />
+          <p className="text-xs uppercase tracking-[0.25em] text-muted">
+            Built with Gemma — GDG on Campus, LASU
+          </p>
+        </motion.div>
 
         <motion.h1
           variants={item}
@@ -86,6 +92,7 @@ export default function HomePage() {
         <motion.div variants={item} className="mt-16 border-t border-line">
           <FeatureRow
             href="/first-aid"
+            icon={<FirstAidIcon className="h-7 w-7 sm:h-8 sm:w-8 text-urgent" />}
             eyebrow="Right now"
             eyebrowClass="text-urgent"
             title="First Aid"
@@ -95,6 +102,7 @@ export default function HomePage() {
           />
           <FeatureRow
             href="/food-snap"
+            icon={<PlateIcon className="h-7 w-7 sm:h-8 sm:w-8 text-accent" />}
             eyebrow="Every day"
             eyebrowClass="text-accent"
             title="Food Snap"
@@ -115,6 +123,7 @@ export default function HomePage() {
 
 type FeatureRowProps = {
   href: string;
+  icon: ReactNode;
   eyebrow: string;
   eyebrowClass: string;
   title: string;
@@ -125,6 +134,7 @@ type FeatureRowProps = {
 
 function FeatureRow({
   href,
+  icon,
   eyebrow,
   eyebrowClass,
   title,
@@ -135,17 +145,26 @@ function FeatureRow({
   return (
     <Link
       href={href}
-      className={`group flex items-baseline justify-between border-b border-line py-8 transition-colors ${hoverBg}`}
+      className={`group flex items-baseline justify-between gap-6 border-b border-line py-8 transition-colors ${hoverBg}`}
     >
-      <span>
-        <span className={`text-xs uppercase tracking-[0.2em] ${eyebrowClass}`}>{eyebrow}</span>
-        <span className="font-display block text-4xl sm:text-5xl mt-2">{title}</span>
-        <span className="mt-2 block max-w-md text-muted">{description}</span>
+      <span className="flex items-start gap-4">
+        <motion.span
+          whileHover={{ rotate: -8, scale: 1.1 }}
+          transition={{ type: "spring", stiffness: 300, damping: 15 }}
+          className="mt-1"
+        >
+          {icon}
+        </motion.span>
+        <span>
+          <span className={`text-xs uppercase tracking-[0.2em] ${eyebrowClass}`}>{eyebrow}</span>
+          <span className="font-display block text-4xl sm:text-5xl mt-2">{title}</span>
+          <span className="mt-2 block max-w-md text-muted">{description}</span>
+        </span>
       </span>
       <motion.span
         whileHover={{ x: 8 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className={`font-display text-3xl text-muted ${arrowHoverClass}`}
+        className={`font-display text-3xl text-muted shrink-0 ${arrowHoverClass}`}
       >
         →
       </motion.span>
