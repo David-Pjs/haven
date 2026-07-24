@@ -108,7 +108,7 @@ export default function FoodSnapPage() {
           you&rsquo;re eating.
         </motion.h1>
         <p className="mt-4 max-w-md text-muted">
-          Built for jollof, garri, amala, suya, indomie — not quinoa. One honest
+          Built for jollof, garri, amala, suya, indomie, not quinoa. One honest
           swap, no guilt.
         </p>
 

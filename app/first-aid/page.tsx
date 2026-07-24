@@ -261,7 +261,7 @@ function NearbyHospitals() {
       {status === "done" && (
         <div className="bg-urgent-soft px-5 py-4">
           {hospitals.length === 0 ? (
-            <p className="text-sm text-muted">No hospitals found nearby — call emergency services.</p>
+            <p className="text-sm text-muted">No hospitals found nearby, call emergency services.</p>
           ) : (
             <ul className="space-y-2">
               {hospitals.map((hospital) => (

@@ -14,9 +14,9 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Haven — a quiet companion for the moments that matter",
+  title: "Haven, a quiet companion for the moments that matter",
   description:
-    "Haven helps you eat a little better every day, and know exactly what to do in the seconds that matter most — built with Gemma, works with zero signal.",
+    "Haven helps you eat a little better every day, and know exactly what to do in the seconds that matter most, built with Gemma, works with zero signal.",
 };
 
 export default function RootLayout({

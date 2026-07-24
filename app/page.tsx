@@ -32,7 +32,7 @@ export default function HomePage() {
         <motion.div variants={item} className="flex items-center justify-between">
           <Logo size="sm" />
           <p className="text-xs uppercase tracking-[0.25em] text-muted">
-            Built with Gemma — GDG on Campus, LASU
+            Built with Gemma, GDG on Campus, LASU
           </p>
         </motion.div>
 
@@ -96,7 +96,7 @@ export default function HomePage() {
             eyebrow="Right now"
             eyebrowClass="text-urgent"
             title="First Aid"
-            description="Describe the emergency. Get life-saving steps immediately — offline."
+            description="Describe the emergency. Get life-saving steps immediately, offline."
             hoverBg="hover:bg-urgent-soft"
             arrowHoverClass="group-hover:text-urgent"
           />

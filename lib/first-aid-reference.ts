@@ -2,7 +2,7 @@
 // Red Crescent Societies) International First Aid, Resuscitation, and Education
 // Guidelines, and WHO Basic Emergency Care guidance. This is injected directly
 // into the model's context so its answers are grounded in a named, citable
-// source rather than parametric memory alone — this is the retrieval half of
+// source rather than parametric memory alone, this is the retrieval half of
 // a lightweight RAG setup: we retrieve the matching section(s) for the
 // situation described, then Gemma only elaborates within that grounding.
 export const FIRST_AID_SOURCE_NAME =
@@ -36,7 +36,7 @@ const REFERENCE: ReferenceEntry[] = [
   {
     keywords: ["bleed", "blood", "cut", "wound"],
     section:
-      "SEVERE BLEEDING: Apply firm, direct pressure to the wound with a clean cloth or dressing. Do not remove the cloth if it soaks through — add more on top. Keep the injured area elevated above heart level if possible. Keep pressure on continuously until help arrives.",
+      "SEVERE BLEEDING: Apply firm, direct pressure to the wound with a clean cloth or dressing. Do not remove the cloth if it soaks through, add more on top. Keep the injured area elevated above heart level if possible. Keep pressure on continuously until help arrives.",
   },
   {
     keywords: ["seizure", "convuls", "fit", "shaking uncontrollably"],
@@ -51,7 +51,7 @@ const REFERENCE: ReferenceEntry[] = [
   {
     keywords: ["chest pain", "heart", "stroke", "face drooping", "slurred"],
     section:
-      "CHEST PAIN / STROKE SIGNS: Call for emergency help immediately. Keep the person still, calm, and seated in a comfortable position. For suspected stroke, note the time symptoms started — this matters for treatment. Do not give food, drink, or medication.",
+      "CHEST PAIN / STROKE SIGNS: Call for emergency help immediately. Keep the person still, calm, and seated in a comfortable position. For suspected stroke, note the time symptoms started, this matters for treatment. Do not give food, drink, or medication.",
   },
 ];
 

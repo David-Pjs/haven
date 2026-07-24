@@ -70,7 +70,7 @@ function enforceSafetyFloor(result: FirstAidResult, situation: string): FirstAid
 
 const SAFE_FALLBACK: FirstAidResult = {
   danger_level: "call_emergency_now",
-  summary: "We couldn't process the details, but don't wait — get help now.",
+  summary: "We couldn't process the details, but don't wait, get help now.",
   steps: [
     "Call emergency services now, or get someone nearby to call.",
     "Stay with the person. Don't leave them alone.",
