@@ -1,39 +1,297 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Banlolé — design system
+   The trust layer for diaspora building.
+   Ink + warm ivory · signature emerald (verified/funds) ·
+   champagne gold (milestones/luxury).
+   ============================================================ */
+
 :root {
   color-scheme: light;
-  --background: #f6f1e9;
-  --surface: #ffffff;
-  --foreground: #2a2118;
-  --muted: #7a6c5a;
-  --accent: #b3502a;
-  --accent-soft: #f0ddd1;
-  --urgent: #a3242c;
-  --urgent-soft: #f6dede;
-  --line: #e2d8c8;
+
+  /* Base — warm ivory paper */
+  --paper: #f6f1e7;
+  --paper-2: #fffdf8;
+  --paper-3: #efe8d9;
+
+  /* Ink — deep trust navy, near-black */
+  --ink: #0a1120;
+  --ink-2: #111a2e;
+  --ink-3: #1a2740;
+
+  /* Text */
+  --fg: #14110b;
+  --fg-soft: #4b4638;
+  --muted: #756c58;
+  --on-ink: #f4efe4;
+  --on-ink-muted: #9fb0c4;
+
+  /* Signature emerald — verified, funds, "go" */
+  --emerald: #0e7a54;
+  --emerald-bright: #17b981;
+  --emerald-deep: #093f2e;
+  --emerald-soft: #dff0e6;
+
+  /* Champagne gold — milestones, luxury accent */
+  --gold: #b8893b;
+  --gold-bright: #d9b061;
+  --gold-soft: #f2e6cd;
+
+  /* Signals */
+  --amber: #c98a12;
+  --amber-soft: #f6e9c9;
+  --rose: #b03a44;
+  --rose-soft: #f6dede;
+
+  /* Lines */
+  --line: #e4dbc9;
+  --line-strong: #d6cab2;
+  --line-ink: #24314c;
+
+  --radius: 18px;
+  --shadow-sm: 0 1px 2px rgba(20, 17, 11, 0.04), 0 2px 8px rgba(20, 17, 11, 0.05);
+  --shadow-md: 0 4px 12px rgba(20, 17, 11, 0.06), 0 18px 40px -18px rgba(20, 17, 11, 0.22);
+  --shadow-lg: 0 8px 24px rgba(10, 17, 32, 0.1), 0 40px 80px -30px rgba(10, 17, 32, 0.35);
+  --shadow-ink: 0 30px 70px -30px rgba(10, 17, 32, 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-urgent: var(--urgent);
-  --color-urgent-soft: var(--urgent-soft);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-emerald: var(--emerald);
+  --color-emerald-bright: var(--emerald-bright);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-soft: var(--gold-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-ink: var(--line-ink);
+
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-xl2: var(--radius);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  background: var(--paper);
+  color: var(--fg);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display), serif;
-  font-variation-settings: "SOFT" 70, "opsz" 36, "WONK" 0;
+::selection {
+  background: var(--emerald);
+  color: #fff;
 }
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "SOFT" 0, "opsz" 40, "WONK" 0;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum", "zero";
+}
+
+/* ---- Rhythm & layout helpers ---- */
+.container-page {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 32px; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  font-weight: 500;
+}
+.eyebrow.on-ink { color: var(--gold-bright); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  padding: 14px 22px;
+  border-radius: 999px;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn-primary {
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 12px 26px -12px var(--emerald);
+}
+.btn-primary:hover { background: var(--emerald-deep); box-shadow: 0 16px 30px -14px var(--emerald); }
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #2a1e07;
+  box-shadow: 0 12px 26px -14px var(--gold);
+}
+.btn-gold:hover { filter: brightness(1.04); }
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover { border-color: var(--fg); background: rgba(20,17,11,0.03); }
+.btn-ghost.on-ink { color: var(--on-ink); border-color: var(--line-ink); }
+.btn-ghost.on-ink:hover { border-color: var(--on-ink); background: rgba(255,255,255,0.05); }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  color: var(--fg-soft);
+}
+.chip.on-ink {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--line-ink);
+  color: var(--on-ink-muted);
+}
+
+/* Verified badge */
+.badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--emerald-deep);
+  background: var(--emerald-soft);
+  border: 1px solid color-mix(in srgb, var(--emerald) 25%, transparent);
+}
+
+/* Grain / texture on ink sections */
+.ink-section {
+  background:
+    radial-gradient(120% 90% at 80% -10%, rgba(23,185,129,0.14), transparent 55%),
+    radial-gradient(90% 70% at 0% 110%, rgba(184,137,59,0.12), transparent 55%),
+    var(--ink);
+  color: var(--on-ink);
+}
+.ink-section h1, .ink-section h2, .ink-section h3 { color: var(--on-ink); }
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.rule.on-ink {
+  background: linear-gradient(90deg, transparent, var(--line-ink), transparent);
+}
+
+/* Fine dotted grid backdrop */
+.dotgrid {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.06;
+}
+
+/* Reveal animation base (progressive enhancement, JS toggles .is-in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+.underline-gold {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-bright);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* Shimmer for money figures on release */
+@keyframes countpop {
+  0% { transform: translateY(6px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.countpop { animation: countpop 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes pulsering {
+  0% { box-shadow: 0 0 0 0 rgba(23,185,129,0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(23,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(23,185,129,0); }
+}
+.pulsering { animation: pulsering 1.8s ease-out infinite; }
+
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }

@@ -1,66 +1,107 @@
-# Haven
+# Banlolé
 
-A quiet companion for the moments that matter. Built with Gemma for the **Build with Gemma: GDGoc LASU** hackathon (Healthcare & Well-being track).
+**The trust layer for diaspora building. Build home, from anywhere.**
 
-**Live demo:** https://haven-gdg.vercel.app
+Africans abroad are among the most reliable sources of capital flowing home — into houses,
+shops, clinics, boreholes, schools and family compounds. What they lack isn't the money.
+It's a trustworthy way to direct it from a distance. Wherever verification is absent, funds
+get diverted, projects stall, and the sender can't tell a genuine delay from a quiet theft.
 
-## What it does
+Banlolé closes that gap with three primitives:
 
-Two focused features, both genuinely built around Gemma's on-device/offline/private capabilities:
+- **Verified people** — every agent and contractor is identity-, credential- and reference-checked.
+- **Milestone-locked funds** — the budget sits in escrow and releases only against agreed stages.
+- **Independent proof of progress** — geo-tagged photos, video and third-party inspection confirm
+  real-world progress *before* any money moves.
 
-### First Aid
-Describe an emergency in plain language (English or Nigerian Pidgin) and get immediate, triage-classified first-aid steps. Not a diagnosis, not a chatbot, grounded guidance for the seconds that matter.
+> Escrow is not the product — it's the mechanism. The product is the sender's confidence that
+> money sent from thousands of miles away does exactly what it was sent to do.
 
-### Food Snap
-Photograph a meal and Gemma (multimodal) identifies the actual Nigerian dish, jollof, garri, amala, akara, suya, indomie, foods mainstream calorie-tracking apps don't recognize. Returns an honest nutrition read and one realistic, affordable swap. Gamified with a streak.
+Built for the **Intellect Africa Summer Fellowship 2.0** (Diaspora Infrastructure problem).
 
-## How Gemma is used
+---
 
-| Feature | Gemma capability | Why it matters |
-|---|---|---|
-| First Aid | Structured JSON reasoning over injected reference material (lightweight RAG) | Model classifies urgency and generates steps grounded in cited first-aid guidelines, not free recall |
-| Food Snap | Multimodal (vision) | Identifies food directly from a photo, no separate OCR/classification pipeline |
-| Both | Provider-agnostic client | The app doesn't care whether Gemma runs via a hosted API or fully offline on-device |
+## What's in here
 
-### Safety-first design (not decoration, this shapes the architecture)
+Two surfaces, one story:
 
-- **Grounded, not freely generated:** First Aid steps are based on condensed excerpts from IFRC/WHO first-aid guidelines, keyword-matched to the situation and injected into the model's context. The source is cited in the UI.
-- **Deterministic safety floor:** if the user's description contains known danger-sign keywords, the danger level is forced to the most cautious classification regardless of what the model output, the model can escalate caution, never downgrade it.
-- **Schema-validated everything:** every model response is validated (Zod) before reaching the UI. Malformed output never surfaces, a safe hardcoded fallback is shown instead.
-- **No LLM guessing on real-world facts:** nearby-hospital lookup does *not* ask Gemma to recall hospital names/locations (a real hallucination risk in an emergency). It queries OpenStreetMap's Overpass API directly, real, verified geospatial data.
-- **Low temperature (0.2)** on the First Aid path specifically, prioritizing consistency over creativity.
+### 1. The pitch site — `/`
+A deep, editorial marketing page that walks the full argument, mapped to the fellowship's
+seven judging pillars:
 
-## Architecture
+| Section | Judging pillar |
+|---|---|
+| Hero + live trust-card | Problem · Presentation |
+| The trust gap (4 failure modes) | Problem |
+| One mechanism, four moves | Innovation · Execution |
+| Everything in one trusted room (features) | Execution |
+| "Not just houses" — the infrastructure thesis | Innovation · Scalability |
+| Market & whitespace (positioning map + table) | Business |
+| Go-to-market (beachhead → proof loop → expansion) | Business · Scalability |
+| Impact & value (metrics + survey signals) | Impact |
+| Testimonials · FAQ · early-access | Presentation |
 
-Next.js 15 (App Router) + TypeScript + Tailwind CSS v4. Framer Motion for animation, `@mojs/core` for the streak burst effect.
+### 2. The interactive product demo — `/demo`
+A working **Project Trust Room** for a real build (London → Ibadan, ₦42M bungalow). It's not a
+mockup — it's stateful:
 
-```
-lib/gemma.ts        Provider-swap Gemma client: OpenRouter (primary) → automatic
-                     retry → local Ollama fallback. The app never hardcodes where
-                     Gemma runs.
-lib/schemas.ts       Zod schemas, every model response is validated before trust.
-lib/first-aid-reference.ts   Curated, cited first-aid guideline excerpts (RAG source).
-app/api/first-aid/route.ts   Danger classification + steps, safety floor, citation.
-app/api/food-snap/route.ts   Multimodal food recognition + swap suggestion.
-app/api/nearby-hospitals/route.ts   Deterministic geospatial lookup (Overpass API).
-```
+- Escrow balance split across **released / in-review / locked**, with a live meter.
+- A **milestone timeline** with geo-tagged proof for each stage.
+- **Approve & release** a milestone and watch the funds move, the next stage advance into review
+  with fresh proof, and the **tamper-proof record** update in real time.
+- A verified-agent panel and an immutable audit log — the recourse senders never had.
 
-API keys are read from environment variables and only ever touched server-side, never exposed to the client.
+This is the Execution proof: the core mechanism, demonstrated end-to-end in the browser.
 
-## Running locally
+---
+
+## Design
+
+An ownable system rather than a template:
+
+- **Palette** — deep ink + warm ivory, a signature **emerald** for *verified / funds / go*, and
+  **champagne gold** for *milestones / luxury*.
+- **Type** — Fraunces (editorial serif display) + Geist (UI) + Geist Mono (money & data).
+- **Self-contained** — all imagery is hand-built SVG (the build-stage "proof photos" included), so
+  it renders identically offline with zero external asset requests.
+- Accessible motion (respects `prefers-reduced-motion`), responsive down to mobile, and theme-aware.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion.
+Both routes are fully static and prerendered.
+
+## Run it
 
 ```bash
 npm install
-cp .env.local.example .env.local   # fill in your own keys
-npm run dev
+npm run dev        # http://localhost:3000
 ```
 
-Required env vars (see `.env.local.example`):
+```bash
+npm run build && npm start   # production
+npm run lint                 # eslint
+```
 
-- `GEMMA_PROVIDER`, `openrouter` (recommended) or `ollama_local` for a fully offline run
-- `OPENROUTER_API_KEY`, from [openrouter.ai/keys](https://openrouter.ai/keys)
-- For a fully offline demo: [Ollama](https://ollama.com) running locally with `ollama pull gemma3:1b`, set `GEMMA_PROVIDER=ollama_local`
+## Structure
 
-## Why this problem
+```
+app/
+  page.tsx            Landing (composes the sections below)
+  demo/page.tsx       Interactive Project Trust Room
+  layout.tsx          Fonts + metadata
+  globals.css         Design tokens & utilities
+components/
+  landing/            Hero, Story, Product, Business, Close sections
+  demo/TrustRoom.tsx  The stateful demo
+  site/               Nav + Footer
+  ui/                 Logo, icons, SVG build scenes, scroll-reveal
+lib/
+  data.ts             All content, grounded in the problem statement
+  format.ts           Currency helpers
+```
 
-Existing health and nutrition apps are built around a Western default, foreign foods, hospital-first assumptions, constant connectivity. Haven is built for the reality of using a phone in Nigeria: patchy or no signal, data that costs real money, and food that isn't in anyone else's database. It's designed to work exactly when it's needed most, offline.
+---
+
+_Survey figures shown in the site are illustrative — diaspora research is ongoing, per the
+working problem statement._
